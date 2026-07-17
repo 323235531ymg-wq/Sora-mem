@@ -1,0 +1,14 @@
+[Unit]
+Description=Sora Memory MCP SSE Server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/sora/backend
+Environment=PYTHONPATH=/root/sora/backend
+ExecStart=/root/sora/backend/venv/bin/python -c 'from app.mcp_servers.memory_server import mcp; mcp.settings.host="127.0.0.1"; mcp.settings.port=8010; mcp.run(transport="sse")'
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

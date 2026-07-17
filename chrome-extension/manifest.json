@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Sora 陪伴",
+  "version": "0.1.0",
+  "description": "在浏览器侧边栏跟 Sora 聊天，可让 Sora 读取当前页面内容做 context。",
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "打开 Sora 侧边栏"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "minimum_chrome_version": "116"
+}

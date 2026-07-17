@@ -1,0 +1,14 @@
+[Unit]
+Description=Sora Frontend
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/sora/frontend
+ExecStart=/usr/bin/serve -s dist -l 5173
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

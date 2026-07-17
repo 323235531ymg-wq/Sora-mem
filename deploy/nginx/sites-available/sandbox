@@ -1,0 +1,31 @@
+server {
+    server_name sandbox.your-domain.example;
+    root /var/www/sandbox;
+    index renderer.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+        add_header Cache-Control "no-cache" always;
+        # 允许主站(网页)和 Capacitor App(localhost) 嵌入
+        add_header Content-Security-Policy "frame-ancestors https://your-domain.example https://localhost http://localhost capacitor://localhost" always;
+    }
+
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/sandbox.your-domain.example/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/sandbox.your-domain.example/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+
+}
+server {
+    if ($host = sandbox.your-domain.example) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+    listen 80;
+    server_name sandbox.your-domain.example;
+    return 404; # managed by Certbot
+
+
+}

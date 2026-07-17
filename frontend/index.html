@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('sora-theme-cache') || '';
+          var mode = localStorage.getItem('sora-theme-mode') || '';
+          if (mode === 'Auto') {
+            theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : '';
+          }
+          document.documentElement.setAttribute('data-theme', theme);
+          var color = theme === 'dark'
+            ? '#1C1B1A'
+            : theme === 'work'
+              ? '#f8f9fa'
+              : theme === 'custom'
+                ? '#edf0f2'
+                : '#fdfdfc';
+          var meta = document.createElement('meta');
+          meta.name = 'theme-color';
+          meta.content = color;
+          document.head.appendChild(meta);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="manifest" href="/manifest.json">
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Sora</title>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  
+
+
+</body>
+</html>

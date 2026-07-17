@@ -1,0 +1,27 @@
+[Unit]
+Description=Sora Memory MCP OAuth Server
+After=network.target postgresql.service
+Requires=postgresql.service
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/sora/backend
+EnvironmentFile=-/root/sora/backend/.env
+Environment=PYTHONPATH=/root/sora/backend
+Environment=MCP_OAUTH_ENABLED=true
+Environment=MCP_PUBLIC_BASE_URL=https://your-domain.example/mcp-auth
+Environment=MCP_RESOURCE_URL=https://your-domain.example/mcp-auth/mcp
+Environment=MCP_OAUTH_STATE_FILE=/root/sora/backend/data/mcp_oauth_state.json
+ExecStart=/root/sora/backend/venv/bin/python -c 'from app.mcp_servers.memory_server import mcp; mcp.settings.host="127.0.0.1"; mcp.settings.port=8011; mcp.run(transport="streamable-http")'
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=30
+TimeoutStopSec=30
+MemoryMax=256M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

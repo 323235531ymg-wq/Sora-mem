@@ -1,0 +1,860 @@
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import {
+  Upload, Trash2, ChevronLeft, ChevronRight, ArrowRight, X, Highlighter, Send,
+  MoreHorizontal, Pin, FolderPlus, Check, Plus, ChevronDown, ChevronUp,
+} from 'lucide-react'
+import {
+  listBooks, getBook, getChapter, updateBook, uploadBook, deleteBook,
+  listAnnotations, createAnnotation, deleteAnnotation, listAnnotationComments, addAnnotationComment,
+  triggerPreread,
+  type BookRecord, type ChapterMeta, type ChapterContent,
+  type AnnotationRecord, type AnnotationCommentRecord,
+} from './api'
+
+interface Para { text: string; start: number; end: number }
+interface PageSpan { start: number; end: number }
+
+interface ReaderPageProps {
+  categoryFilter?: string | null // null / undefined / 'all' = all ; 'pinned' = Pinned ; else = tag name
+  onCategoriesShouldRefresh?: () => void
+  onBookCountChange?: (n: number) => void
+  onModeChange?: (mode: 'shelf' | 'reading') => void
+}
+
+const TWO_COL_MIN_WIDTH = 1080  // viewport width at which we render two pages side by side
+
+function buildParagraphs(content: string): Para[] {
+  const out: Para[] = []
+  let cursor = 0
+  for (const text of content.split('\n')) {
+    out.push({ text, start: cursor, end: cursor + text.length })
+    cursor += text.length + 1
+  }
+  return out
+}
+
+// map a DOM (node, offset) inside the content to a character offset in chapter content
+function pointToOffset(root: HTMLElement, node: Node, offset: number): number | null {
+  let el: Node | null = node
+  while (el && el !== root) {
+    if (el instanceof HTMLElement && el.dataset.start !== undefined) break
+    el = el.parentNode
+  }
+  if (!(el instanceof HTMLElement) || el.dataset.start === undefined) return null
+  const base = parseInt(el.dataset.start, 10)
+  let acc = 0
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+  let tn = walker.nextNode()
+  while (tn) {
+    if (tn === node) return base + acc + offset
+    acc += (tn.textContent || '').length
+    tn = walker.nextNode()
+  }
+  return base + acc
+}
+
+// display-side title cleanup — mirrors backend clean_book_title() so old imports render clean too
+const SOURCE_KEYWORDS = /(z-?lib|zlib|1lib|libgen|annas[-.]?archive|calibre|epub[wj]?|epubee|epub\.pub|kepub|readfree|xbookcn|txtzz|zxcs|txt80|dxsxs|shuyaya|txtnovel|\.com|\.org|\.net|\.sk)/i
+function displayTitle(raw: string, author?: string | null): string {
+  let s = (raw || '').trim()
+  const authorNorm = (author || '').trim().toLowerCase()
+  for (let i = 0; i < 6; i++) {
+    const m = /\s*[（(]([^（()）]*)[)）]\s*$/.exec(s)
+    if (!m) break
+    const inner = m[1].trim()
+    if (!inner) { s = s.slice(0, m.index).trimEnd(); continue }
+    const innerLower = inner.toLowerCase()
+    const isSource = SOURCE_KEYWORDS.test(inner) || inner.includes(',') || inner.includes('，')
+    const isAuthor = !!authorNorm && (innerLower === authorNorm || innerLower.includes(authorNorm) || authorNorm.includes(innerLower))
+    if (!isSource && !isAuthor) break
+    s = s.slice(0, m.index).trimEnd()
+  }
+  return s || (raw || '').trim()
+}
+
+// ── pagination (manual measurement, cuts between lines — never through characters) ──
+function splitAt(el: HTMLElement, relStart: number, textLen: number, cTop: number, pageBottom: number): { rel: number; bottomY: number } {
+  const textNode = el.firstChild
+  if (!textNode || textLen <= relStart) {
+    const r = el.getBoundingClientRect()
+    return { rel: relStart, bottomY: r.bottom - cTop }
+  }
+  const range = document.createRange()
+  let lo = relStart, hi = textLen, best = relStart
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1
+    range.setStart(textNode, relStart)
+    range.setEnd(textNode, Math.min(mid, textLen))
+    const rb = range.getBoundingClientRect().bottom - cTop
+    if (rb <= pageBottom) { best = mid; lo = mid + 1 }
+    else hi = mid - 1
+  }
+  range.setStart(textNode, relStart)
+  range.setEnd(textNode, Math.min(Math.max(best, relStart + 1), textLen))
+  const bottomY = range.getBoundingClientRect().bottom - cTop
+  return { rel: best, bottomY }
+}
+
+function paginate(measureEl: HTMLElement, paras: Para[], pageHeight: number): PageSpan[] {
+  const pEls = Array.from(measureEl.querySelectorAll<HTMLElement>('p[data-start]'))
+  if (pEls.length === 0 || paras.length === 0 || pageHeight <= 0) {
+    return [{ start: 0, end: paras.length ? paras[paras.length - 1].end : 0 }]
+  }
+  const cTop = measureEl.getBoundingClientRect().top
+  const pages: PageSpan[] = []
+  let pageStart = paras[0].start
+  let pageTopY = pEls[0].getBoundingClientRect().top - cTop
+  const lastEnd = paras[paras.length - 1].end
+  let guard = 0
+
+  for (let i = 0; i < pEls.length && i < paras.length; i++) {
+    const el = pEls[i]
+    const para = paras[i]
+    const textLen = (el.textContent || '').length
+    let relStart = 0
+    for (;;) {
+      if (guard++ > 100000) return pages.length ? pages : [{ start: 0, end: lastEnd }]
+      const bottom = el.getBoundingClientRect().bottom - cTop
+      const pageBottom = pageTopY + pageHeight
+      if (bottom <= pageBottom) break
+      const cut = splitAt(el, relStart, textLen, cTop, pageBottom)
+      if (cut.rel <= relStart) {
+        const cutOffset = para.start + relStart
+        if (pageStart < cutOffset) {
+          pages.push({ start: pageStart, end: cutOffset })
+          pageStart = cutOffset
+        }
+        pageTopY = relStart === 0 ? (el.getBoundingClientRect().top - cTop) : (cut.bottomY || pageTopY)
+        continue
+      }
+      const cutOffset = para.start + cut.rel
+      if (pageStart < cutOffset) {
+        pages.push({ start: pageStart, end: cutOffset })
+        pageStart = cutOffset
+      }
+      pageTopY = cut.bottomY
+      if (cut.rel >= textLen) break
+      relStart = cut.rel
+    }
+  }
+  if (pageStart < lastEnd || pages.length === 0) {
+    pages.push({ start: pageStart, end: lastEnd })
+  }
+  return pages
+}
+
+export default function ReaderPage({ categoryFilter, onCategoriesShouldRefresh, onBookCountChange, onModeChange }: ReaderPageProps) {
+  const [mode, setMode] = useState<'shelf' | 'reading'>('shelf')
+  const [books, setBooks] = useState<BookRecord[]>([])
+  const [loading, setLoading] = useState(false)
+  const [uploading, setUploading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const [book, setBook] = useState<BookRecord | null>(null)
+  const [chapters, setChapters] = useState<ChapterMeta[]>([])
+  const [chapter, setChapter] = useState<ChapterContent | null>(null)
+  const [annotations, setAnnotations] = useState<AnnotationRecord[]>([])
+  const [page, setPage] = useState(0)
+  const [pages, setPages] = useState<PageSpan[]>([])
+  const [flipDir, setFlipDir] = useState<'next' | 'prev'>('next')
+
+  const [pendingSel, setPendingSel] = useState<{ start: number; end: number; text: string; left: number; top: number; below: boolean } | null>(null)
+  const [activeAnn, setActiveAnn] = useState<AnnotationRecord | null>(null)
+  const [thread, setThread] = useState<AnnotationCommentRecord[]>([])
+  const [draft, setDraft] = useState('')
+  const [sending, setSending] = useState(false)
+
+  const [menuOpenId, setMenuOpenId] = useState<string | null>(null)
+  const [menuPos, setMenuPos] = useState<{ top: number; left: number } | null>(null)
+  const [categoryPickerFor, setCategoryPickerFor] = useState<BookRecord | null>(null)
+  const [categoryDraft, setCategoryDraft] = useState('')
+  const [deleteConfirmBook, setDeleteConfirmBook] = useState<BookRecord | null>(null)
+  const [deleteAnnConfirm, setDeleteAnnConfirm] = useState(false)
+  const [twoCol, setTwoCol] = useState(() => typeof window !== 'undefined' && window.innerWidth >= TWO_COL_MIN_WIDTH)
+  const [tocOpenSidebar, setTocOpenSidebar] = useState(true)
+  const [hlListOpen, setHlListOpen] = useState(false)
+  const [sidebarSlot, setSidebarSlot] = useState<HTMLElement | null>(null)
+
+  const fileInputRef = useRef<HTMLInputElement | null>(null)
+  const viewportRef = useRef<HTMLDivElement | null>(null)
+  const contentRef = useRef<HTMLDivElement | null>(null)
+  const measureRef = useRef<HTMLDivElement | null>(null)
+  const stageRef = useRef<HTMLDivElement | null>(null)
+  const pendingLastPage = useRef(false)
+
+  const refreshShelf = useCallback(async () => {
+    setLoading(true); setError(null)
+    try { setBooks(await listBooks()) }
+    catch (e) { setError((e as Error).message) }
+    finally { setLoading(false) }
+  }, [])
+
+  useEffect(() => { void refreshShelf() }, [refreshShelf])
+  useEffect(() => { onBookCountChange?.(books.length) }, [books.length, onBookCountChange])
+  useEffect(() => { onModeChange?.(mode) }, [mode, onModeChange])
+
+  // detect wide viewport → two-column reading; re-measure on resize
+  useEffect(() => {
+    const onResize = () => setTwoCol(window.innerWidth >= TWO_COL_MIN_WIDTH)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  // continuously locate the reading-sidebar portal slot — sidebar collapse/reopen recreates the DOM node
+  useEffect(() => {
+    if (mode !== 'reading') { setSidebarSlot(null); return }
+    const check = () => {
+      const el = document.getElementById('reader-reading-sidebar-slot')
+      setSidebarSlot((cur) => cur === el ? cur : el)
+    }
+    check()
+    const mo = new MutationObserver(check)
+    mo.observe(document.body, { childList: true, subtree: true })
+    return () => mo.disconnect()
+  }, [mode])
+
+  // re-paginate when the viewport itself resizes (sidebar collapse changes it even without a window resize)
+  useEffect(() => {
+    const vp = viewportRef.current
+    if (!vp) return
+    const ro = new ResizeObserver(() => measure())
+    ro.observe(vp)
+    return () => ro.disconnect()
+  }, [chapter, twoCol])
+
+  const prereadTimersRef = useRef<number[]>([])
+  const loadChapter = useCallback(async (bookId: string, index: number, goLast = false) => {
+    pendingLastPage.current = goLast
+    setPendingSel(null); setActiveAnn(null)
+    const [ch, anns] = await Promise.all([getChapter(bookId, index), listAnnotations(bookId, index)])
+    setChapter(ch); setAnnotations(anns); setPage(0); setPages([])
+    void updateBook(bookId, { current_chapter: index }).catch(() => {})
+    void triggerPreread(bookId, index)
+    prereadTimersRef.current.forEach((id) => window.clearTimeout(id))
+    prereadTimersRef.current = []
+    const scheduleRefresh = (delayMs: number) => window.setTimeout(async () => {
+      try {
+        const fresh = await listAnnotations(bookId, index)
+        setAnnotations((prev) => (fresh.length > prev.length ? fresh : prev))
+      } catch { /* ignore */ }
+    }, delayMs)
+    prereadTimersRef.current.push(scheduleRefresh(6000), scheduleRefresh(15000), scheduleRefresh(30000))
+  }, [])
+
+  useEffect(() => () => {
+    prereadTimersRef.current.forEach((id) => window.clearTimeout(id))
+  }, [])
+
+  const openBook = useCallback(async (b: BookRecord) => {
+    setError(null)
+    try {
+      const detail = await getBook(b.book_id)
+      setBook(detail.book); setChapters(detail.chapters); setMode('reading')
+      await loadChapter(b.book_id, detail.book.current_chapter || 0)
+    } catch (e) { setError((e as Error).message) }
+  }, [loadChapter])
+
+  const closeBook = useCallback(() => {
+    setMode('shelf'); setBook(null); setChapter(null); setAnnotations([]); setActiveAnn(null)
+    void refreshShelf()
+  }, [refreshShelf])
+
+  const measure = useCallback(() => {
+    const vp = viewportRef.current, mel = measureRef.current
+    if (!vp || !mel || !chapter) return
+    const w = vp.clientWidth, h = vp.clientHeight
+    if (w <= 0 || h <= 0) return
+    // measure by single-column width; two-column layout renders TWO of these side by side
+    const colGap = 40
+    const colWidth = twoCol ? Math.floor((w - colGap) / 2) : w
+    mel.style.width = `${colWidth}px`
+    const cs = getComputedStyle(mel)
+    const padV = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0)
+    const paras = buildParagraphs(chapter.content)
+    const pgs = paginate(mel, paras, h - padV)
+    setPages(pgs)
+    setPage((p) => {
+      if (pendingLastPage.current) { pendingLastPage.current = false; return Math.max(0, pgs.length - 1) }
+      return Math.min(p, pgs.length - 1)
+    })
+  }, [chapter, twoCol])
+
+  useLayoutEffect(() => { measure() }, [chapter, twoCol, measure])
+  useEffect(() => {
+    const onResize = () => measure()
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [measure])
+
+  const pageCount = Math.max(1, pages.length)
+
+  const step = twoCol ? 2 : 1
+  const flipNext = useCallback(() => {
+    if (!book || !chapter) return
+    setPendingSel(null); setFlipDir('next')
+    if (page + step < pageCount) { setPage(page + step); return }
+    if (chapter.has_next) void loadChapter(book.book_id, chapter.index + 1)
+  }, [book, chapter, page, pageCount, step, loadChapter])
+
+  const flipPrev = useCallback(() => {
+    if (!book || !chapter) return
+    setPendingSel(null); setFlipDir('prev')
+    if (page > 0) { setPage(Math.max(0, page - step)); return }
+    if (chapter.has_prev) void loadChapter(book.book_id, chapter.index - 1, true)
+  }, [book, chapter, page, step, loadChapter])
+
+  useEffect(() => {
+    if (mode !== 'reading') return
+    const onKey = (e: KeyboardEvent) => {
+      if (activeAnn || pendingSel) return
+      if (e.key === 'ArrowRight') flipNext()
+      else if (e.key === 'ArrowLeft') flipPrev()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [mode, activeAnn, pendingSel, flipNext, flipPrev])
+
+  const onMouseUp = useCallback(() => {
+    const sel = window.getSelection()
+    const stage = stageRef.current
+    if (!sel || sel.isCollapsed || !contentRef.current || !stage) { setPendingSel(null); return }
+    const range = sel.getRangeAt(0)
+    if (!contentRef.current.contains(range.commonAncestorContainer)) return
+    const text = sel.toString().trim()
+    const start = pointToOffset(contentRef.current, range.startContainer, range.startOffset)
+    const end = pointToOffset(contentRef.current, range.endContainer, range.endOffset)
+    if (start == null || end == null || !text) { setPendingSel(null); return }
+    const rect = range.getBoundingClientRect()
+    const sr = stage.getBoundingClientRect()
+    const topAbove = rect.top - sr.top
+    const below = topAbove < 44
+    setActiveAnn(null)
+    setPendingSel({
+      start: Math.min(start, end), end: Math.max(start, end), text,
+      left: rect.left - sr.left + rect.width / 2,
+      top: below ? rect.bottom - sr.top + 8 : rect.top - sr.top - 8,
+      below,
+    })
+  }, [])
+
+  const openBubbleFor = useCallback((ann: AnnotationRecord, _evt?: React.MouseEvent) => {
+    setActiveAnn(ann); setThread([]); setDraft(''); setDeleteAnnConfirm(false)
+    void listAnnotationComments(ann.annotation_id).then((r) => setThread(r.items)).catch(() => {})
+  }, [])
+
+  const createHighlight = useCallback(async () => {
+    if (!book || !chapter || !pendingSel) return
+    // if the selection overlaps an existing highlight, open that one instead of creating a duplicate
+    const overlap = annotations.find((a) =>
+      a.chapter_index === chapter.index &&
+      a.start_offset != null && a.end_offset != null &&
+      a.start_offset < pendingSel.end && a.end_offset > pendingSel.start
+    )
+    if (overlap) {
+      setPendingSel(null)
+      window.getSelection()?.removeAllRanges()
+      openBubbleFor(overlap)
+      return
+    }
+    try {
+      const ann = await createAnnotation({
+        book_id: book.book_id, chapter_index: chapter.index,
+        anchor_text: pendingSel.text, start_offset: pendingSel.start, end_offset: pendingSel.end,
+      })
+      setAnnotations((prev) => [...prev, ann])
+      setPendingSel(null)
+      window.getSelection()?.removeAllRanges()
+      openBubbleFor(ann)
+    } catch (e) { setError((e as Error).message) }
+  }, [book, chapter, pendingSel, annotations, openBubbleFor])
+
+  const sendComment = useCallback(async () => {
+    if (!activeAnn || !draft.trim() || sending) return
+    const text = draft.trim()
+    const pendingId = `pending-${Date.now()}`
+    const optimistic: AnnotationCommentRecord = {
+      comment_id: pendingId,
+      annotation_id: activeAnn.annotation_id,
+      role: 'user',
+      author: null,
+      content: text,
+      created_at: new Date().toISOString(),
+    }
+    setThread((prev) => [...prev, optimistic])
+    setSending(true); setDraft('')
+    try {
+      const r = await addAnnotationComment(activeAnn.annotation_id, text)
+      setThread((prev) => [...prev.filter((c) => c.comment_id !== pendingId), ...r.items])
+      setAnnotations((prev) => prev.map((a) => a.annotation_id === activeAnn.annotation_id
+        ? { ...a, comment_count: a.comment_count + r.items.length } : a))
+    } catch (e) {
+      setThread((prev) => prev.filter((c) => c.comment_id !== pendingId))
+      setError((e as Error).message)
+    }
+    finally { setSending(false) }
+  }, [activeAnn, draft, sending])
+
+  const removeActiveAnnotation = useCallback(async () => {
+    if (!activeAnn) return
+    try {
+      await deleteAnnotation(activeAnn.annotation_id)
+      setAnnotations((prev) => prev.filter((a) => a.annotation_id !== activeAnn.annotation_id))
+      setActiveAnn(null)
+      setDeleteAnnConfirm(false)
+    } catch (e) { setError((e as Error).message) }
+  }, [activeAnn])
+
+  const onUpload = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]; if (!file) return
+    setUploading(true); setError(null)
+    try { await uploadBook(file); await refreshShelf() }
+    catch (err) { setError((err as Error).message) }
+    finally { setUploading(false); if (fileInputRef.current) fileInputRef.current.value = '' }
+  }, [refreshShelf])
+
+  const onDeleteBook = useCallback(async (bookId: string) => {
+    try {
+      await deleteBook(bookId)
+      setDeleteConfirmBook(null)
+      await refreshShelf()
+      onCategoriesShouldRefresh?.()
+    } catch (err) { setError((err as Error).message) }
+  }, [refreshShelf, onCategoriesShouldRefresh])
+
+  const togglePin = useCallback(async (b: BookRecord) => {
+    try {
+      const updated = await updateBook(b.book_id, { pinned: !b.pinned })
+      setBooks((prev) => prev.map((x) => x.book_id === updated.book_id ? updated : x))
+    } catch (err) { setError((err as Error).message) }
+  }, [])
+
+  const toggleCategory = useCallback(async (b: BookRecord, cat: string) => {
+    const has = (b.tags || []).includes(cat)
+    const nextTags = has ? (b.tags || []).filter((t) => t !== cat) : [...(b.tags || []), cat]
+    try {
+      const updated = await updateBook(b.book_id, { tags: nextTags })
+      setBooks((prev) => prev.map((x) => x.book_id === updated.book_id ? updated : x))
+      setCategoryPickerFor((prev) => prev && prev.book_id === updated.book_id ? updated : prev)
+      onCategoriesShouldRefresh?.()
+    } catch (err) { setError((err as Error).message) }
+  }, [onCategoriesShouldRefresh])
+
+  const addNewCategoryToBook = useCallback(async (b: BookRecord) => {
+    const name = categoryDraft.trim()
+    if (!name) return
+    await toggleCategory(b, name)
+    setCategoryDraft('')
+  }, [categoryDraft, toggleCategory])
+
+  useEffect(() => {
+    if (!menuOpenId && !categoryPickerFor) return
+    const onDown = (e: MouseEvent) => {
+      const t = e.target as HTMLElement
+      if (t.closest('.reader-card-menu') || t.closest('.reader-card-menu-btn') || t.closest('.reader-cat-picker')) return
+      setMenuOpenId(null); setMenuPos(null)
+    }
+    window.addEventListener('mousedown', onDown)
+    return () => window.removeEventListener('mousedown', onDown)
+  }, [menuOpenId, categoryPickerFor])
+
+  const visibleBooks = useMemo(() => {
+    let list = books
+    if (categoryFilter === 'pinned') list = list.filter((b) => b.pinned)
+    else if (categoryFilter && categoryFilter !== 'all') list = list.filter((b) => (b.tags || []).includes(categoryFilter))
+    return [...list].sort((a, b) => {
+      const p = Number(!!b.pinned) - Number(!!a.pinned)
+      if (p !== 0) return p
+      const at = a.updated_at ? Date.parse(a.updated_at) : 0
+      const bt = b.updated_at ? Date.parse(b.updated_at) : 0
+      return bt - at
+    })
+  }, [books, categoryFilter])
+
+  // ── Shelf ──
+  if (mode === 'shelf') {
+    return (
+      <section className="reader-view" aria-label="Reader">
+        <header className="reader-page-head">
+          <div className="page-title-lockup reader-title-lockup">
+            <h1>Reader</h1>
+            <p>Read together with Sora · {books.length} {books.length === 1 ? 'book' : 'books'}</p>
+          </div>
+        </header>
+        <input ref={fileInputRef} type="file" accept=".txt,.epub" hidden onChange={onUpload} />
+        {error && <div className="reader-error">{error}</div>}
+        {loading ? <div className="reader-empty">Loading…</div>
+          : books.length === 0 ? <div className="reader-empty">Your shelf is empty. Import a TXT or EPUB to start reading with Sora.</div>
+          : visibleBooks.length === 0 ? <div className="reader-empty">No books in this category yet.</div>
+          : (
+            <div className="reader-shelf-grid">
+              {visibleBooks.map((b) => {
+                const cleanTitle = displayTitle(b.title, b.author)
+                const progressPct = b.total_chapters > 0
+                  ? Math.round(((b.current_chapter || 0) + 1) / b.total_chapters * 100)
+                  : 0
+                return (
+                  <div key={b.book_id} className={`reader-book-card ${b.pinned ? 'pinned' : ''}`}>
+                    <button className="reader-book-cover" type="button" onClick={() => void openBook(b)} aria-label={`Open ${cleanTitle}`}>
+                      <div className="reader-book-cover-inner">
+                        <div className="reader-book-title">{cleanTitle}</div>
+                        <div className="reader-book-author">{b.author || 'Unknown author'}</div>
+                      </div>
+                      {b.pinned && <span className="reader-book-pin"><Pin size={11} /></span>}
+                    </button>
+                    <div className="reader-book-footer">
+                      <span className="reader-book-stats">{b.total_chapters} ch · {b.annotation_count} hl · {progressPct}%</span>
+                      <button
+                        className="reader-card-menu-btn" type="button"
+                        aria-label="More"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          if (menuOpenId === b.book_id) { setMenuOpenId(null); setMenuPos(null); return }
+                          const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
+                          // menu is 150px wide (set by .app-shell .thread-menu); place under button, right-aligned
+                          setMenuPos({ top: r.bottom + 6, left: r.right - 150 })
+                          setMenuOpenId(b.book_id)
+                        }}
+                      >
+                        <MoreHorizontal size={15} />
+                      </button>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        <button
+          className="moment-compose-fab reader-fab"
+          type="button"
+          disabled={uploading}
+          onClick={() => fileInputRef.current?.click()}
+          title={uploading ? 'Importing…' : 'Import book'}
+          aria-label={uploading ? 'Importing…' : 'Import book'}
+        >
+          {uploading ? <span className="reader-fab-dot" /> : <Upload size={18} />}
+        </button>
+        {menuOpenId && menuPos && (() => {
+          const b = books.find((x) => x.book_id === menuOpenId)
+          if (!b) return null
+          return (
+            <div
+              className="thread-menu reader-card-menu"
+              onMouseDown={(e) => e.stopPropagation()}
+              style={{ ['--thread-menu-top' as string]: `${menuPos.top}px`, ['--thread-menu-left' as string]: `${menuPos.left}px` }}
+            >
+              <button type="button" onClick={() => { setMenuOpenId(null); setMenuPos(null); void togglePin(b) }}>
+                <Pin size={13} /> {b.pinned ? 'Unpin' : 'Pin'}
+              </button>
+              <button type="button" onClick={() => { setMenuOpenId(null); setMenuPos(null); setCategoryPickerFor(b) }}>
+                <FolderPlus size={13} /> Move to category
+              </button>
+              <button type="button" className="danger" onClick={() => { setMenuOpenId(null); setMenuPos(null); setDeleteConfirmBook(b) }}>
+                <Trash2 size={13} /> Delete
+              </button>
+            </div>
+          )
+        })()}
+        {deleteConfirmBook && (
+          <div className="moment-modal-backdrop" onMouseDown={() => setDeleteConfirmBook(null)}>
+            <div className="moment-delete-modal" onMouseDown={(e) => e.stopPropagation()}>
+              <strong>Delete "{displayTitle(deleteConfirmBook.title, deleteConfirmBook.author)}"?</strong>
+              <span>All highlights and conversations attached to this book will be removed.</span>
+              <div>
+                <button type="button" onClick={() => setDeleteConfirmBook(null)}>Cancel</button>
+                <button type="button" className="danger" onClick={() => void onDeleteBook(deleteConfirmBook.book_id)}>Delete</button>
+              </div>
+            </div>
+          </div>
+        )}
+        {categoryPickerFor && (
+          <div className="reader-cat-picker-overlay" onMouseDown={() => setCategoryPickerFor(null)}>
+            <div className="reader-cat-picker" onMouseDown={(e) => e.stopPropagation()}>
+              <div className="reader-cat-picker-head">
+                <span>Move "{displayTitle(categoryPickerFor.title, categoryPickerFor.author)}" to…</span>
+                <button className="reader-icon-btn" type="button" onClick={() => setCategoryPickerFor(null)}><X size={15} /></button>
+              </div>
+              <CategoryChecklist
+                book={categoryPickerFor}
+                allBooks={books}
+                onToggle={(cat) => void toggleCategory(categoryPickerFor, cat)}
+              />
+              <div className="reader-cat-picker-new">
+                <input
+                  placeholder="New category…"
+                  value={categoryDraft}
+                  onChange={(e) => setCategoryDraft(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' && categoryPickerFor) void addNewCategoryToBook(categoryPickerFor) }}
+                />
+                <button type="button" disabled={!categoryDraft.trim()} onClick={() => categoryPickerFor && void addNewCategoryToBook(categoryPickerFor)}>
+                  <Plus size={13} /> Add
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+    )
+  }
+
+  // ── Reading ──
+  const content = chapter?.content ?? ''
+  const paragraphs = chapter ? buildParagraphs(content) : []
+  const anchored = annotations.filter((a) => a.start_offset != null && a.end_offset != null)
+
+  const renderPageAt = (idx: number, keySuffix = '') => {
+    const span = pages[idx]
+    if (!span) return <div className="reader-page reader-page-empty" key={`empty${keySuffix}`} />
+    const pp: Para[] = []
+    for (const p of paragraphs) {
+      const inPage = p.start < span.end && p.end > span.start
+      const emptyInPage = p.start === p.end && p.start >= span.start && p.start <= span.end
+      if (!inPage && !emptyInPage) continue
+      const s = Math.max(p.start, span.start)
+      const e = Math.min(p.end, span.end)
+      pp.push({ text: content.slice(s, e), start: s, end: e })
+    }
+    return (
+      <div
+        className="reader-page"
+        ref={idx === page ? contentRef : undefined}
+        onMouseUp={idx === page ? onMouseUp : undefined}
+        key={`${chapter?.index ?? 0}-${idx}-${flipDir}${keySuffix}`}
+        data-dir={flipDir}
+      >
+        {pp.map((para, i) => (
+          <p key={i} data-start={para.start} className={para.text.trim() ? undefined : 'reader-blank'}>
+            {renderParagraph(para, anchored, (ann, e) => openBubbleFor(ann, e))}
+          </p>
+        ))}
+      </div>
+    )
+  }
+
+  const readerSidebar = sidebarSlot ? createPortal((
+    <div className="reader-reading-sidebar">
+      <div className="reader-reading-sidebar-section">
+        <button className="reader-reading-sidebar-head" type="button" onClick={() => setTocOpenSidebar((v) => !v)}>
+          <span>Contents</span>
+          <span className="reader-reading-sidebar-count">{chapters.length}</span>
+          {tocOpenSidebar ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+        </button>
+        {tocOpenSidebar && (
+          <div className="reader-reading-sidebar-list">
+            {chapters.map((c) => (
+              <button
+                key={c.index} type="button"
+                className={chapter?.index === c.index ? 'active' : ''}
+                onClick={() => { if (book) void loadChapter(book.book_id, c.index) }}
+              >
+                {c.title || `Chapter ${c.index + 1}`}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="reader-reading-sidebar-section">
+        <button className="reader-reading-sidebar-head" type="button" onClick={() => setHlListOpen((v) => !v)}>
+          <span>Highlights</span>
+          <span className="reader-reading-sidebar-count">{anchored.length}</span>
+          {hlListOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+        </button>
+        {hlListOpen && (
+          <div className="reader-reading-sidebar-list">
+            {anchored.length === 0 ? (
+              <span className="reader-reading-sidebar-empty">No highlights yet</span>
+            ) : (
+              anchored
+                .slice()
+                .sort((a, b) => a.chapter_index - b.chapter_index || (a.start_offset ?? 0) - (b.start_offset ?? 0))
+                .map((a) => {
+                  const chTitle = chapters.find((c) => c.index === a.chapter_index)?.title || `Chapter ${a.chapter_index + 1}`
+                  return (
+                    <button
+                      key={a.annotation_id} type="button"
+                      className="reader-reading-hl-item"
+                      onClick={() => {
+                        if (!book) return
+                        if (a.chapter_index !== chapter?.index) {
+                          void loadChapter(book.book_id, a.chapter_index).then(() => openBubbleFor(a))
+                        } else {
+                          openBubbleFor(a)
+                        }
+                      }}
+                    >
+                      <span className="reader-reading-hl-ch">{chTitle}</span>
+                      <span className="reader-reading-hl-text">「{a.anchor_text}」</span>
+                    </button>
+                  )
+                })
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  ), sidebarSlot) : null
+
+  return (
+    <section className={`reader-view reader-reading ${twoCol ? 'two-col' : ''}`} aria-label="Reader">
+      {readerSidebar}
+      <header className="reader-topbar-slim">
+        <span className="reader-topbar-slim-title">
+          {book ? displayTitle(book.title, book.author) : ''} · {chapter?.title || `Chapter ${(chapter?.index ?? 0) + 1}`}
+        </span>
+        <button className="reader-icon-btn" type="button" onClick={closeBook} title="Back to shelf" aria-label="Back to shelf">
+          <ArrowRight size={18} />
+        </button>
+      </header>
+
+      {error && <div className="reader-error">{error}</div>}
+
+      <div className="reader-stage" ref={stageRef}>
+        <div className="reader-page-viewport" ref={viewportRef}>
+          {renderPageAt(page)}
+          {twoCol && renderPageAt(page + 1, 'r')}
+          <div className="reader-measure" ref={measureRef} aria-hidden="true">
+            {paragraphs.map((para, i) => (
+              <p key={i} data-start={para.start} className={para.text.trim() ? undefined : 'reader-blank'}>
+                {para.text || ' '}
+              </p>
+            ))}
+          </div>
+        </div>
+
+        {pendingSel && (
+          <button className="reader-hl-btn" type="button"
+            style={{ left: pendingSel.left, top: pendingSel.top, transform: pendingSel.below ? 'translate(-50%, 0)' : 'translate(-50%, -100%)' }}
+            onMouseDown={(e) => e.preventDefault()} onClick={() => void createHighlight()}>
+            <Highlighter size={14} /> Highlight
+          </button>
+        )}
+      </div>
+
+      <footer className="reader-bottombar">
+        <button className="reader-icon-btn" type="button" onClick={flipPrev} aria-label="Previous page"><ChevronLeft size={16} /></button>
+        <span className="reader-page-indicator">
+          {twoCol && page + 1 < pageCount
+            ? <>{page + 1}–{Math.min(page + 2, pageCount)} / {pageCount}</>
+            : <>{page + 1} / {pageCount}</>}
+        </span>
+        <button className="reader-icon-btn" type="button" onClick={flipNext} aria-label="Next page"><ChevronRight size={16} /></button>
+      </footer>
+
+      {activeAnn && (() => {
+        // Prepend the annotation's own note as the first chat message: whoever created the
+        // highlight (user or AI) authored this opener. Renders with the same bubble/no-bubble
+        // style as everything else so the thread reads as one continuous conversation.
+        const noteMsg: AnnotationCommentRecord | null = activeAnn.note ? {
+          comment_id: `note-${activeAnn.annotation_id}`,
+          annotation_id: activeAnn.annotation_id,
+          role: activeAnn.source === 'user' ? 'user' : 'assistant',
+          author: activeAnn.source === 'user' ? null : 'Sora',
+          content: activeAnn.note,
+          created_at: activeAnn.created_at ?? null,
+        } : null
+        const allMessages = noteMsg ? [noteMsg, ...thread] : thread
+        return (
+          <div className="modal-layer" onMouseDown={() => setActiveAnn(null)}>
+            <div className="modal-backdrop" />
+            <div className="modal-card reader-bubble-modal" onMouseDown={(e) => e.stopPropagation()}>
+              <div className="reader-bubble-modal-head">
+                <span>Highlight</span>
+                <button className="reader-icon-btn" type="button" onClick={() => setActiveAnn(null)} aria-label="Close"><X size={16} /></button>
+              </div>
+              <div className="reader-bubble-quote">
+                <div className="reader-bubble-quote-anchor">「{activeAnn.anchor_text}」</div>
+              </div>
+              <div className="reader-bubble-thread">
+                {allMessages.map((c) => (
+                  <div key={c.comment_id} className={c.role === 'user' ? 'chat-message chat-message-user' : 'chat-message chat-message-assistant'}>
+                    {c.role === 'user'
+                      ? <div className="chat-user-bubble">{c.content}</div>
+                      : <div className="prose-sora">{c.content}</div>}
+                  </div>
+                ))}
+                {sending && (
+                  <div className="chat-message chat-message-assistant">
+                    <div className="typing-indicator"><span /><span /><span /></div>
+                  </div>
+                )}
+              </div>
+              <div className="reader-bubble-input">
+                <button className="reader-icon-btn reader-bubble-del-icon" type="button" onClick={() => setDeleteAnnConfirm(true)} aria-label="Delete highlight" title="Delete highlight">
+                  <Trash2 size={15} />
+                </button>
+                <input className="settings-input" value={draft} placeholder="Chat with Sora about this…" disabled={sending}
+                  onChange={(e) => setDraft(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === 'Enter') void sendComment() }} />
+                <button className="primary-button" type="button" disabled={sending || !draft.trim()} onClick={() => void sendComment()}><Send size={14} /></button>
+              </div>
+            </div>
+          </div>
+        )
+      })()}
+
+      {deleteAnnConfirm && (
+        <div className="moment-modal-backdrop" onMouseDown={() => setDeleteAnnConfirm(false)}>
+          <div className="moment-delete-modal" onMouseDown={(e) => e.stopPropagation()}>
+            <strong>Delete this highlight?</strong>
+            <span>The conversation attached to it will be removed too.</span>
+            <div>
+              <button type="button" onClick={() => setDeleteAnnConfirm(false)}>Cancel</button>
+              <button type="button" className="danger" onClick={() => void removeActiveAnnotation()}>Delete</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}
+
+function CategoryChecklist({
+  book, allBooks, onToggle,
+}: { book: BookRecord; allBooks: BookRecord[]; onToggle: (cat: string) => void }) {
+  const known = useMemo(() => {
+    const s = new Set<string>()
+    for (const b of allBooks) for (const t of (b.tags || [])) if (t) s.add(t)
+    for (const t of (book.tags || [])) if (t) s.add(t)
+    return Array.from(s).sort()
+  }, [allBooks, book])
+  if (known.length === 0) {
+    return <div className="reader-cat-picker-empty">No categories yet. Add one below.</div>
+  }
+  return (
+    <div className="reader-cat-picker-list">
+      {known.map((cat) => {
+        const on = (book.tags || []).includes(cat)
+        return (
+          <button key={cat} type="button" className={on ? 'on' : ''} onClick={() => onToggle(cat)}>
+            <span className="reader-cat-picker-mark">{on && <Check size={13} />}</span>
+            <span>{cat}</span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+function renderParagraph(para: Para, anns: AnnotationRecord[], onMark: (ann: AnnotationRecord, e: React.MouseEvent) => void) {
+  const overlaps = anns
+    .filter((a) => (a.end_offset as number) > para.start && (a.start_offset as number) < para.end)
+    .sort((a, b) => (a.start_offset as number) - (b.start_offset as number))
+  if (!para.text) return ' '
+  if (overlaps.length === 0) return para.text
+  const nodes: React.ReactNode[] = []
+  let cur = para.start
+  overlaps.forEach((a, idx) => {
+    const s = Math.max(a.start_offset as number, para.start)
+    const e = Math.min(a.end_offset as number, para.end)
+    if (s < cur) return
+    if (s > cur) nodes.push(para.text.slice(cur - para.start, s - para.start))
+    nodes.push(
+      <mark key={`${a.annotation_id}-${idx}`} className="reader-hl" onClick={(ev) => onMark(a, ev)}>
+        {para.text.slice(s - para.start, e - para.start)}
+      </mark>,
+    )
+    cur = e
+  })
+  if (cur < para.end) nodes.push(para.text.slice(cur - para.start))
+  return nodes
+}

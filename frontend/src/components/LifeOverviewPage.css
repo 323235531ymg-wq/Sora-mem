@@ -1,0 +1,452 @@
+/* Container reuses .memory-view / .memory-panel; only add its own inner spacing */
+html .memory-panel.life-overview-panel {
+  /* Keep the overview as one vertical flow. App.css turns every
+     .memory-panel into a responsive grid with !important rules. */
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  width: min(1120px, 100%) !important;
+  min-width: 0;
+  gap: 26px;
+  padding-bottom: 0;
+}
+
+html .life-overview.memory-view {
+  padding-bottom: 20px !important;
+}
+
+html .life-overview-panel > * {
+  min-width: 0;
+  width: 100%;
+}
+
+.life-overview-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.life-overview-section-label {
+  padding-left: 4px;
+  color: var(--text-faint);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* Clickable card affordance overlay */
+.life-overview-card {
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.life-overview-card:focus-visible {
+  box-shadow: 0 0 0 3px var(--focus-ring) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .life-overview-card:hover {
+    filter: brightness(1.03);
+  }
+}
+
+.life-overview-card:active {
+  transform: translateY(1px);
+}
+
+/* --- Console (weather + metrics) --- */
+.life-overview-weather {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.life-overview-weather-icon {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.life-overview-weather-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.life-overview-weather-location {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.life-overview-weather-temp {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.life-overview-weather-temp em {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.life-overview-weather-guide {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.life-overview-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.life-overview-metric {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--bg-panel, var(--bg-main)) 60%, var(--border) 40%);
+  min-width: 0;
+}
+
+.life-overview-metric-icon {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.life-overview-metric > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.life-overview-metric small {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.life-overview-metric strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* --- Moments: desktop 2 up, mobile 1 --- */
+.life-overview-moments {
+  outline: none;
+}
+
+.life-overview-moments:focus-visible {
+  border-radius: 18px;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.life-overview-moments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 840px) {
+  .life-overview-moments-grid {
+    grid-template-columns: 1fr;
+  }
+  html .life-overview-moment-card-wrap:nth-child(n+2) {
+    display: none !important;
+  }
+}
+
+.life-overview-moment-card-wrap {
+  min-width: 0;
+}
+
+html .life-overview-moment-card-wrap .moment-content-text {
+  -webkit-line-clamp: 4 !important;
+  -webkit-box-orient: vertical !important;
+  display: -webkit-box !important;
+  overflow: hidden !important;
+}
+
+html .life-overview-moment-card-wrap .moment-inline-expand {
+  display: none !important;
+}
+
+.life-overview-empty {
+  padding: 20px 0;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 13px;
+}
+
+/* --- Calendar block: week picker centred + diary label + centred title --- */
+html .life-overview-week-actions {
+  position: static !important;
+  inset: auto !important;
+  z-index: auto !important;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html .life-overview-week-actions .console-week-picker button:hover {
+    color: var(--text-main);
+    background: var(--bg-hover);
+  }
+}
+
+html .life-overview-week-actions .console-week-picker button.active {
+  color: var(--text-main);
+  background: var(--bg-hover);
+}
+
+html .life-overview-week-actions .console-week-picker button:active {
+  transform: translateY(1px);
+}
+
+.life-subview-home-row {
+  width: 100%;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-muted);
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.life-subview-home-row:active {
+  color: var(--text-main);
+  background: var(--bg-hover);
+  transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .life-subview-home-row:hover {
+    color: var(--text-main);
+    background: var(--bg-hover);
+  }
+}
+
+@media (max-width: 840px) {
+  html .life-overview.memory-view {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom)) !important;
+  }
+
+  html .memory-panel.life-overview-panel {
+    gap: 20px !important;
+  }
+
+  .life-overview-section {
+    gap: 4px;
+  }
+}
+
+.life-overview-diary-label {
+  margin-top: 6px;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+.life-overview-latest-diary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 2px;
+  text-align: center;
+}
+
+.life-overview-latest-diary small {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.life-overview-latest-diary h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* --- Life sub-page back button: chevron only, transparent, borderless --- */
+.life-sub-page-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.life-sub-back-button {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  z-index: 30;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .life-sub-back-button:hover {
+    color: var(--accent);
+  }
+}
+
+.life-sub-back-button:active {
+  transform: translateY(1px);
+}
+
+/* --- Sidebar: Life collapsible list --- */
+.life-sidebar-panel .life-sidebar-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.life-sidebar-panel .life-sidebar-title-row span:first-of-type {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.life-sidebar-panel .life-sidebar-title-row.active {
+  color: var(--text-main);
+  background: var(--bg-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .life-sidebar-panel .life-sidebar-title-row:hover {
+    background: var(--bg-hover);
+    color: var(--text-main);
+  }
+}
+
+.life-sidebar-caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  color: var(--text-faint);
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+}
+
+.life-sidebar-caret.open {
+  transform: rotate(90deg);
+  color: var(--text-main);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .life-sidebar-caret:hover {
+    background: var(--bg-hover);
+    color: var(--text-main);
+  }
+}
+
+.life-sidebar-submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+  padding-left: 20px;
+}
+
+.life-sidebar-submenu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.life-sidebar-submenu button.active {
+  background: var(--bg-hover);
+  color: var(--text-main);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .life-sidebar-submenu button:hover {
+    background: var(--bg-hover);
+    color: var(--text-main);
+  }
+}

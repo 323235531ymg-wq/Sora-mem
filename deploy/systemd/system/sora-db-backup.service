@@ -1,0 +1,14 @@
+[Unit]
+Description=Sora lightweight PostgreSQL backup
+After=postgresql.service
+OnFailure=sora-alert@%n.service
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/root/sora/backend
+EnvironmentFile=/root/sora/backend/.env
+ExecStart=/usr/bin/python3 /root/sora/scripts/sora-light-backup.py database
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

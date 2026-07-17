@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "top.sora_chan.twa",
+    "sha256_cert_fingerprints": [
+      "0F:02:E2:C1:13:D1:28:3F:69:53:EC:70:C2:CC:53:B1:8F:6B:D8:53:E3:9F:C6:1D:00:56:90:D4:00:97:AE:C4"
+    ]
+  }
+}]

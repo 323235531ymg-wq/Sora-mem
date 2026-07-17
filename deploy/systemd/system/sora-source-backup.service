@@ -1,0 +1,12 @@
+[Unit]
+Description=Sora lightweight source and configuration backup
+OnFailure=sora-alert@%n.service
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/root/sora
+ExecStart=/usr/bin/python3 /root/sora/scripts/sora-light-backup.py source
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

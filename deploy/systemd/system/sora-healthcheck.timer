@@ -1,0 +1,12 @@
+[Unit]
+Description=Run Sora host health check every five minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=5min
+RandomizedDelaySec=20s
+Persistent=true
+Unit=sora-healthcheck.service
+
+[Install]
+WantedBy=timers.target

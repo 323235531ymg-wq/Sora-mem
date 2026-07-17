@@ -1,0 +1,421 @@
+.console-view {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  color: var(--text-main);
+  padding: 18px 38px 48px;
+  overflow: auto;
+}
+
+.console-view, .console-heatmap-wrap { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.console-view::-webkit-scrollbar, .console-heatmap-wrap::-webkit-scrollbar { width: 6px; height: 6px; }
+.console-view::-webkit-scrollbar-track, .console-heatmap-wrap::-webkit-scrollbar-track { background: transparent; }
+.console-view::-webkit-scrollbar-thumb, .console-heatmap-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+.console-view::-webkit-scrollbar-thumb:hover, .console-heatmap-wrap::-webkit-scrollbar-thumb:hover { background: var(--text-faint); }
+
+.console-panel {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: grid;
+  gap: 16px;
+}
+.console-panel > * { grid-column: 1 / -1; }
+.console-panel > .console-two-column { grid-column: 1; }
+.console-panel > .console-heatmap-card { grid-column: 2; }
+
+.console-page-head {
+  min-height: 140px;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 0 10px;
+}
+
+.console-page-head .page-title-lockup h1 {
+  color: var(--text-main);
+  letter-spacing: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1.05;
+}
+
+.console-page-actions {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  right: 0;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  display: flex;
+  z-index: 8;
+  pointer-events: auto;
+}
+
+.console-page-actions button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background: var(--bg-panel);
+  border-radius: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  display: inline-flex;
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .console-page-actions button:hover {
+    color: var(--text-main);
+    background: var(--bg-hover);
+  }
+}
+
+.console-week-picker { height: 44px; align-items: center; gap: 3px; padding: 3px 4px; background: var(--bg-sidebar); border-radius: 14px; box-shadow: 0 10px 26px #0000000c, inset 0 1px #ffffff75; display: flex; }
+.console-page-actions .console-week-picker button { width: 36px; height: 36px; border: 0; border-radius: 9px; background: transparent; color: var(--text-faint); gap: 1px; flex-direction: column; }
+.console-page-actions .console-week-picker button span { color: var(--text-muted); font-size: 12px; line-height: 1; }
+.console-page-actions .console-week-picker button small { font-size: 8px; line-height: 1; }
+.console-page-actions .console-week-picker button.active { color: var(--text-main); background: var(--bg-hover); }
+.console-page-actions .console-week-picker button.active span { color: var(--text-main); }
+.console-page-actions .console-week-picker button.has-data span { box-shadow: 0 2px 0 var(--accent); }
+.console-page-actions .console-week-picker button:disabled { opacity: .28; }
+.console-page-actions .console-week-picker .console-open-calendar { width: 30px; border-left: 1px solid var(--border); border-radius: 0 9px 9px 0; flex-direction: row; }
+.console-page-actions .console-refresh-button { width: 44px; height: 44px; border: 0; border-radius: 14px; background: var(--bg-sidebar); box-shadow: 0 10px 26px #0000000c, inset 0 1px #ffffff75; }
+
+.console-page-actions button:disabled { opacity: .5; }
+
+.console-date-control {
+  height: 34px;
+  border: 1px solid var(--border);
+  color: var(--text-faint);
+  background: var(--bg-panel);
+  border-radius: 10px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  font-size: 11px;
+  display: flex;
+}
+
+.console-date-control input {
+  width: 118px;
+  border: 0;
+  outline: 0;
+  color: var(--text-main);
+  background: transparent;
+  font: inherit;
+  color-scheme: light dark;
+}
+
+.console-card {
+  border: 0;
+  color: var(--text-main);
+  background: var(--bg-sidebar);
+  border-radius: 18px;
+  box-shadow: 0 14px 34px #0000000f, inset 0 1px #ffffff75;
+}
+
+:root[data-theme="dark"] .console-card {
+  box-shadow: 0 14px 34px #00000042, 0 1px 0 var(--inset-highlight) inset;
+}
+
+:root[data-theme="custom"] .console-card,
+:root[data-theme="custom"] .console-week-picker,
+:root[data-theme="custom"] .console-refresh-button {
+  background: var(--custom-glass-surface-bg) !important;
+  background-color: var(--custom-glass-surface-bg) !important;
+  -webkit-backdrop-filter: var(--custom-glass-light-filter) !important;
+  backdrop-filter: var(--custom-glass-light-filter) !important;
+  border-color: var(--custom-glass-surface-border) !important;
+}
+
+:root[data-theme="dark"] .console-week-picker,
+:root[data-theme="dark"] .console-refresh-button { box-shadow: 0 10px 26px #0000002e, 0 1px 0 var(--inset-highlight) inset; }
+
+:root[data-theme="custom"] .console-view,
+:root[data-theme="custom"] .console-heatmap-wrap { scrollbar-color: #9da8af40 transparent !important; }
+:root[data-theme="custom"] .console-view::-webkit-scrollbar-thumb,
+:root[data-theme="custom"] .console-heatmap-wrap::-webkit-scrollbar-thumb { background: var(--border); }
+:root[data-theme="custom"] .console-view::-webkit-scrollbar-thumb:hover,
+:root[data-theme="custom"] .console-heatmap-wrap::-webkit-scrollbar-thumb:hover { background: var(--text-faint); }
+
+:root[data-theme="custom"] .console-guide { border-color: color-mix(in srgb, var(--text-muted) 42%, transparent) !important; }
+
+.console-weather-card {
+  grid-template-columns: auto minmax(180px, .75fr) minmax(260px, 1.4fr);
+  align-items: center;
+  gap: 16px;
+  min-height: 116px;
+  padding: 20px 22px;
+  display: grid;
+}
+
+.console-weather-icon,
+.console-metric-icon {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-radius: 10px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+}
+
+.console-weather-icon { width: 42px; height: 42px; }
+.console-weather-main { min-width: 0; display: grid; gap: 3px; }
+
+.console-weather-main > span,
+.console-guide > span,
+.console-metric-card div > span,
+.console-card-head span,
+.console-app-label span,
+.console-sync-meta {
+  color: var(--text-faint);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.console-weather-main strong {
+  color: var(--text-main);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.console-weather-main strong em {
+  color: var(--text-muted);
+  margin-left: 8px;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.console-weather-main small { color: var(--text-muted); font-size: 12px; }
+
+.console-guide {
+  border-left: 1px solid var(--border);
+  min-width: 0;
+  padding-left: 20px;
+}
+
+.console-guide p {
+  color: var(--text-main);
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.console-metric-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  display: grid;
+}
+
+.console-metric-card {
+  align-items: center;
+  gap: 12px;
+  min-height: 82px;
+  padding: 15px 17px;
+  display: flex;
+}
+
+.console-metric-icon { flex: none; width: 34px; height: 34px; }
+.console-metric-card div { min-width: 0; display: grid; gap: 3px; }
+.console-metric-card strong { color: var(--text-main); font-size: 20px; font-weight: 450; }
+
+.console-trend-groups { display: grid; gap: 12px; }
+.console-pair-card { min-width: 0; grid-template-columns: minmax(0, 1fr) 132px; grid-template-areas: "main secondary"; align-items: stretch; gap: 12px; display: grid; }
+.console-pair-card.secondary-first { grid-template-columns: 132px minmax(0, 1fr); grid-template-areas: "secondary main"; }
+.console-pair-main { grid-area: main; min-width: 0; min-height: 126px; grid-template-columns: minmax(116px, .55fr) minmax(250px, 1.45fr); align-items: center; gap: 20px; padding: 18px 20px; display: grid; }
+.console-pair-main-value { min-width: 0; }
+.console-pair-secondary-value { grid-area: secondary; min-height: 82px; align-self: center; padding: 14px; }
+.console-pair-main-value, .console-pair-secondary-value { min-width: 0; align-items: center; gap: 10px; display: flex; }
+.console-pair-secondary-mobile { display: none; }
+.console-pair-main-value > div, .console-pair-secondary-value > div { min-width: 0; display: grid; gap: 4px; }
+.console-pair-main-value > div > span, .console-pair-secondary-value > div > span { color: var(--text-faint); font-size: 11px; }
+.console-pair-main-value strong { color: var(--text-main); white-space: nowrap; font-size: 24px; font-weight: 400; line-height: 1.1; }
+.console-pair-secondary-value strong { color: var(--text-main); white-space: nowrap; font-size: 17px; font-weight: 450; line-height: 1.1; }
+.console-seven-day-chart { height: 82px; grid-template-columns: repeat(7, minmax(12px, 1fr)); align-items: end; gap: 7px; display: grid; }
+.console-pair-main .console-seven-day-chart { min-width: 0; }
+.console-day-column { height: 100%; min-width: 0; grid-template-rows: minmax(0, 1fr) 14px; align-items: end; gap: 5px; display: grid; }
+.console-day-column > span { width: 100%; min-height: 3px; background: color-mix(in srgb, var(--accent) 42%, var(--bg-panel)); border-radius: 5px 5px 3px 3px; display: block; }
+.console-day-column > span.today { background: var(--accent); box-shadow: 0 5px 14px color-mix(in srgb, var(--accent) 22%, transparent); }
+.console-day-column small { color: var(--text-faint); text-align: center; font-size: 9px; line-height: 14px; }
+.console-secondary-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.console-two-column {
+  grid-template-columns: 1fr;
+  gap: 16px;
+  display: grid;
+}
+
+.console-section-card,
+.console-heatmap-card { min-width: 0; padding: 18px 20px; }
+
+.console-card-head {
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 15px;
+  display: flex;
+}
+
+.console-card-head > div:first-child { min-width: 0; display: grid; gap: 3px; }
+.console-card-head h2 { color: var(--text-main); margin: 0; font-size: 16px; font-weight: 500; }
+.console-app-list { display: grid; gap: 10px; }
+
+.console-app-row {
+  grid-template-columns: minmax(112px, .7fr) minmax(100px, 1.2fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  display: grid;
+}
+
+.console-app-label { min-width: 0; display: grid; }
+.console-app-label strong { color: var(--text-main); text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 450; overflow: hidden; }
+.console-app-track { height: 5px; background: color-mix(in srgb, var(--border) 76%, transparent); border-radius: 999px; overflow: hidden; }
+.console-app-track span { height: 100%; background: var(--accent); border-radius: inherit; display: block; }
+.console-app-row em { min-width: 52px; color: var(--text-muted); text-align: right; font-size: 12px; font-style: normal; }
+.console-sync-meta { border-top: 1px solid var(--border); margin-top: 13px; padding-top: 12px; }
+.console-heatmap-head { width: 100%; grid-template-columns: minmax(0, 1fr); align-items: stretch; display: grid; }
+html .console-heatmap-head > * { grid-column: 1 / -1; width: 100% !important; min-width: 0 !important; max-width: none !important; box-sizing: border-box !important; }
+html .console-heatmap-switcher { width: 100% !important; min-width: 100% !important; max-width: none !important; justify-self: stretch !important; }
+.console-heatmap-switcher, .console-calendar-switch-row { grid-template-columns: 34px 34px minmax(120px, 1fr) 34px 34px !important; align-items: center; gap: 4px !important; }
+.console-heatmap-switcher button, .console-calendar-switch-row button { width: 32px; height: 32px; color: var(--text-faint); border: 0; border-radius: 8px; background: transparent; align-items: center; justify-content: center; padding: 0; display: inline-flex; }
+.console-heatmap-switcher .calendar-period-label, .console-calendar-switch-row .calendar-period-label { color: var(--text-muted); text-align: center; font-size: 12px; }
+.console-heatmap-wrap { overflow: visible; }
+
+.console-calendar-layer { position: fixed; inset: 0; z-index: 1200; align-items: center; justify-content: center; padding: 18px; display: flex; }
+.console-calendar-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #0000004a; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); cursor: pointer; }
+.console-calendar-modal { position: relative; z-index: 1; width: min(430px, calc(100vw - 28px)); padding: 18px 20px 20px !important; }
+:root[data-theme="custom"] .console-calendar-backdrop { background: #1820261f; -webkit-backdrop-filter: blur(7px) saturate(1.04); backdrop-filter: blur(7px) saturate(1.04); }
+:root[data-theme="custom"] .console-calendar-modal { background: var(--custom-settings-glass-bg) !important; -webkit-backdrop-filter: var(--custom-glass-light-filter) !important; backdrop-filter: var(--custom-glass-light-filter) !important; }
+
+.console-sidebar-decoration { min-height: 30px; color: var(--text-faint); align-items: center; padding: 0 12px 0 29px; font-size: 12px; display: flex; cursor: default; user-select: none; }
+
+.console-heatmap-weekdays,
+.console-heatmap-grid {
+  grid-template-columns: repeat(7, minmax(34px, 1fr));
+  gap: 7px !important;
+  min-width: 0;
+  display: grid;
+}
+
+.console-heatmap-weekdays { margin-bottom: 7px; }
+.console-heatmap-weekdays span { color: var(--text-faint); text-align: center; font-size: 10px; }
+
+.console-heatmap-day {
+  position: relative;
+  aspect-ratio: 1.55 / 1;
+  min-height: 34px;
+  border: 1px solid color-mix(in srgb, var(--border) 76%, transparent);
+  color: var(--text-muted);
+  background: var(--bg-panel);
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  display: flex;
+  appearance: none;
+  padding: 0;
+  font-family: inherit;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.console-heat-tooltip { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 30; min-width: 154px; color: var(--text-main); background: var(--bg-panel); border: 1px solid var(--border); border-radius: 11px; box-shadow: 0 16px 36px #00000024, inset 0 1px #ffffff52; padding: 9px 11px; opacity: 0; visibility: hidden; pointer-events: none; transform: translate(-50%, 4px); transition: opacity .14s ease, transform .14s ease, visibility .14s ease; text-align: left; font-style: normal; display: grid; gap: 2px; }
+.console-heat-tooltip strong { color: var(--text-main); font-size: 11px; font-weight: 500; }
+.console-heat-tooltip span { color: var(--text-faint); font-size: 10px; white-space: nowrap; }
+.console-heatmap-day.selected .console-heat-tooltip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+@media (hover: hover) and (pointer: fine) { .console-heatmap-day:hover .console-heat-tooltip, .console-heatmap-day:focus-visible .console-heat-tooltip { opacity: 1; visibility: visible; transform: translate(-50%, 0); } }
+.console-heatmap-day:nth-child(7n + 1) .console-heat-tooltip { left: 0; transform: translate(0, 4px); }
+.console-heatmap-day:nth-child(7n + 1).selected .console-heat-tooltip { transform: translate(0, 0); }
+.console-heatmap-day:nth-child(7n) .console-heat-tooltip { left: auto; right: 0; transform: translate(0, 4px); }
+.console-heatmap-day:nth-child(7n).selected .console-heat-tooltip { transform: translate(0, 0); }
+@media (hover: hover) and (pointer: fine) {
+  .console-heatmap-day:nth-child(7n + 1):hover .console-heat-tooltip { transform: translate(0, 0); }
+  .console-heatmap-day:nth-child(7n):hover .console-heat-tooltip { transform: translate(0, 0); }
+}
+:root[data-theme="custom"] .console-heat-tooltip { background: var(--custom-settings-glass-bg); -webkit-backdrop-filter: var(--custom-glass-light-filter); backdrop-filter: var(--custom-glass-light-filter); }
+
+.console-heatmap-day.blank { visibility: hidden; }
+.console-heatmap-day.level-1, .console-heatmap-legend .level-1 { background: color-mix(in srgb, var(--accent) 18%, var(--bg-panel)); }
+.console-heatmap-day.level-2, .console-heatmap-legend .level-2 { background: color-mix(in srgb, var(--accent) 36%, var(--bg-panel)); }
+.console-heatmap-day.level-3, .console-heatmap-legend .level-3 { background: color-mix(in srgb, var(--accent) 60%, var(--bg-panel)); color: #fffaf4; }
+.console-heatmap-day.level-4, .console-heatmap-legend .level-4 { background: var(--accent); color: #fffaf4; }
+
+.console-heatmap-legend {
+  color: var(--text-faint);
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 10px;
+  display: flex;
+}
+
+.console-heatmap-legend i { width: 11px; height: 11px; border: 1px solid var(--border); background: var(--bg-panel); border-radius: 3px; display: inline-block; }
+
+.console-empty,
+.console-card-empty,
+.console-error { color: var(--text-faint); text-align: center; padding: 28px 18px; font-size: 13px; }
+.console-empty { border: 1px dashed var(--border); background: color-mix(in srgb, var(--bg-panel) 72%, transparent); border-radius: 16px; }
+.console-error { border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border)); color: var(--text-muted); background: color-mix(in srgb, var(--accent) 7%, var(--bg-panel)); border-radius: 12px; }
+.console-permission-button { width: fit-content; min-height: 36px; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-panel); color: var(--text-main); font: inherit; cursor: pointer; }
+.console-permission-button:hover { background: var(--bg-hover); }
+.console-page-actions .spinning { animation: console-spin .8s linear infinite; }
+@keyframes console-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 840px) {
+  .console-view { padding: 18px 12px 94px; }
+  .console-panel { gap: 12px; }
+  .console-panel { grid-template-columns: 1fr; }
+  .console-panel > .console-two-column, .console-panel > .console-heatmap-card { grid-column: 1; }
+  .console-page-head { min-height: 134px; padding: 2px 0 12px; }
+  .console-page-head .page-title-lockup h1 { font-size: 34px; font-weight: 300; line-height: 1.05; }
+  .console-page-actions { top: 64px; left: 0; right: 0; justify-content: center; gap: 6px; }
+  .console-week-picker { max-width: calc(100% - 50px); flex: 1 1 auto; justify-content: space-between; }
+  .console-page-actions .console-week-picker button { width: min(36px, 11vw); }
+  .console-page-actions .console-week-picker .console-open-calendar { width: 27px; }
+  .console-page-actions .console-refresh-button { flex: 0 0 44px; }
+  .console-weather-card { grid-template-columns: auto 1fr; gap: 12px; padding: 17px; }
+  .console-guide { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--border); padding: 13px 0 0; }
+  .console-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .console-metric-card { min-height: 76px; padding: 13px; }
+  .console-metric-card strong { font-size: 17px; }
+  .console-two-column { grid-template-columns: 1fr; gap: 12px; }
+  .console-trend-groups { gap: 10px; }
+  .console-pair-card, .console-pair-card.secondary-first { grid-template-columns: 1fr; grid-template-areas: "main"; padding: 0; background: var(--bg-sidebar); border-radius: 18px; box-shadow: 0 14px 34px #0000000f, inset 0 1px #ffffff75; }
+  :root[data-theme="dark"] .console-pair-card { box-shadow: 0 14px 34px #00000042, 0 1px 0 var(--inset-highlight) inset; }
+  html:root[data-theme="custom"] .console-pair-card { background: var(--custom-glass-surface-bg) !important; background-color: var(--custom-glass-surface-bg) !important; border-color: var(--custom-glass-surface-border) !important; -webkit-backdrop-filter: var(--custom-glass-light-filter) !important; backdrop-filter: var(--custom-glass-light-filter) !important; }
+  html:root[data-theme="custom"] .console-pair-card .console-pair-main.console-card { background: transparent !important; background-color: transparent !important; border-color: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+  .console-pair-main { min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "main secondary" "chart chart"; gap: 0 8px; padding: 14px; background: transparent !important; box-shadow: none !important; display: grid; }
+  .console-pair-card.secondary-first .console-pair-main { grid-template-areas: "secondary main" "chart chart"; }
+  .console-pair-secondary-mobile { grid-area: secondary; min-width: 0; min-height: 58px; align-items: center; gap: 10px; padding: 2px 5px 13px; display: flex; }
+  .console-pair-secondary-mobile > div { min-width: 0; display: grid; gap: 4px; }
+  .console-pair-secondary-mobile > div > span { color: var(--text-faint); font-size: 11px; }
+  .console-pair-secondary-mobile strong { color: var(--text-main); white-space: nowrap; font-size: 17px; font-weight: 450; }
+  .console-pair-main-value { grid-area: main; }
+  .console-pair-card > .console-pair-secondary-value { display: none; }
+  .console-pair-main::before { content: none; }
+  .console-pair-main-value, .console-pair-secondary-value { min-height: 58px; padding: 2px 5px 13px; background: transparent; border-radius: 0; box-shadow: none !important; }
+  .console-pair-main-value strong { font-size: 19px; }
+  .console-pair-secondary-value strong { font-size: 17px; }
+  .console-pair-main .console-seven-day-chart { grid-column: 1 / -1; grid-row: 2; width: 100%; height: 82px; border-top: 1px solid var(--border); padding: 12px 5px 0; }
+  .console-secondary-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .console-section-card, .console-heatmap-card { padding: 16px; }
+  .console-app-row { grid-template-columns: minmax(96px, .8fr) minmax(70px, 1fr) auto; gap: 9px; }
+  .console-heatmap-head { align-items: flex-start; display: grid; }
+  .console-heatmap-switcher { width: 100%; }
+  .console-heatmap-wrap { overflow: visible; }
+  .console-heatmap-weekdays, .console-heatmap-grid { min-width: 0; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .console-heatmap-day { min-height: 30px; aspect-ratio: 1 / 1; border-radius: 7px; }
+}

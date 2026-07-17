@@ -1,0 +1,7 @@
+[Unit]
+Description=Sora host health check
+After=network-online.target postgresql.service sora-backend.service sora-mcp-oauth.service
+
+[Service]
+Type=oneshot
+ExecStart=/root/sora/backend/venv/bin/python /root/sora/scripts/sora-healthcheck.py

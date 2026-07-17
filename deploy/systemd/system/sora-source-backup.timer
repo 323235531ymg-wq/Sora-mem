@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly Sora source and configuration backup
+
+[Timer]
+OnCalendar=Sun *-*-* 04:50:00 Asia/Shanghai
+Persistent=true
+Unit=sora-source-backup.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,556 @@
+{
+  "selectorRules": 595,
+  "declarations": 1888,
+  "important": 1842,
+  "uniqueSlots": 1847,
+  "repeatedSlots": 31,
+  "redundantDeclarations": 41,
+  "repeated": [
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):hover:not(:active)\nbackground",
+      "count": 4,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 8451,
+          "value": "0 0",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):hover:not(:active)\nbox-shadow",
+      "count": 4,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 8451,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "0 1px 3px #00000014",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):focus:not(:active)\nbackground",
+      "count": 4,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 8451,
+          "value": "0 0",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):focus:not(:active)\nbox-shadow",
+      "count": 4,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 8451,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "0 1px 3px #00000014",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):hover:not(:active)\nbackground-color",
+      "count": 3,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):focus:not(:active)\nbackground-color",
+      "count": 3,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml .top-new-chat-button\ncolor",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4001,
+          "value": "var(--text-main)",
+          "important": true
+        },
+        {
+          "line": 4053,
+          "value": "var(--text-muted)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml .top-new-chat-button:hover\ncolor",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4019,
+          "value": "var(--text-main)",
+          "important": true
+        },
+        {
+          "line": 4061,
+          "value": "var(--text-main)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):hover:not(:active)\nbackground-image",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):hover:not(:active)\noutline",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):focus:not(:active)\nbackground-image",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):focus:not(:active)\noutline",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button)\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11138,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button)\nbackground-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11138,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button)\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11138,
+          "value": "inset 0 -1px #ffffff0d, 0 1px 3px #00000014",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button):hover:not(:active)\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button):hover:not(:active)\nbackground-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button):hover:not(:active)\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button):focus:not(:active)\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button):focus:not(:active)\nbackground-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button):focus:not(:active)\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"work\"] .topbar .top-new-chat-button:not(.mobile-project-context-button)\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4891,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11118,
+          "value": "#fff",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button)\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4906,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11089,
+          "value": "0 1px 3px #00000014",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):active\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4926,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 8459,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):active\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4926,
+          "value": "#eaeae6",
+          "important": true
+        },
+        {
+          "line": 8459,
+          "value": "var(--bg-hover)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.chat-message-assistant .prose-sora :not(pre) > code\nborder",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11518,
+          "value": "0",
+          "important": true
+        },
+        {
+          "line": 11699,
+          "value": "1px solid #2826231f",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:not([data-theme]) .chat-message-assistant .prose-sora :not(pre) > code\nborder",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11518,
+          "value": "0",
+          "important": true
+        },
+        {
+          "line": 11699,
+          "value": "1px solid #2826231f",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml[data-theme=\"\"] .chat-message-assistant .prose-sora :not(pre) > code\nborder",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11518,
+          "value": "0",
+          "important": true
+        },
+        {
+          "line": 11699,
+          "value": "1px solid #2826231f",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:root[data-theme=\"dark\"] .chat-message-assistant .prose-sora :not(pre) > code\nborder",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11525,
+          "value": "0",
+          "important": true
+        },
+        {
+          "line": 11704,
+          "value": "1px solid #ffffff1f",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:root[data-theme=\"work\"] .chat-message-assistant .prose-sora :not(pre) > code\nborder",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11530,
+          "value": "0",
+          "important": true
+        },
+        {
+          "line": 11707,
+          "value": "1px solid #5eaaa838",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:root[data-theme=\"custom\"] .chat-message-assistant .prose-sora :not(pre) > code\nborder",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11535,
+          "value": "0",
+          "important": true
+        },
+        {
+          "line": 11710,
+          "value": "1px solid #7f9cad38",
+          "important": true
+        }
+      ]
+    }
+  ]
+}

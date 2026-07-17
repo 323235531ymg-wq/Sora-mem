@@ -1,0 +1,22 @@
+[Unit]
+Description=Sora Backend FastAPI Service
+After=network.target postgresql.service
+Requires=postgresql.service
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/sora/backend
+EnvironmentFile=-/root/sora/backend/.env
+ExecStart=/root/sora/backend/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=30
+TimeoutStopSec=30
+MemoryMax=512M
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

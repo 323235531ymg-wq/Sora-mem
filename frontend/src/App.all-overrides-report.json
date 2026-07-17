@@ -1,0 +1,2094 @@
+{
+  "declarations": 9542,
+  "uniqueSlots": 9400,
+  "repeatedSlots": 126,
+  "redundantDeclarations": 142,
+  "repeated": [
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):hover:not(:active)\nbackground",
+      "count": 4,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 8451,
+          "value": "0 0",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):hover:not(:active)\nbox-shadow",
+      "count": 4,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 8451,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "0 1px 3px #00000014",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):focus:not(:active)\nbackground",
+      "count": 4,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 8451,
+          "value": "0 0",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):focus:not(:active)\nbox-shadow",
+      "count": 4,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 8451,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "0 1px 3px #00000014",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .conversation-toggle\nbox-shadow",
+      "count": 3,
+      "entries": [
+        {
+          "line": 4107,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4906,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11089,
+          "value": "0 1px 3px #00000014",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .model-picker\nbox-shadow",
+      "count": 3,
+      "entries": [
+        {
+          "line": 4107,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4906,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 8445,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):hover:not(:active)\nbackground-color",
+      "count": 3,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):focus:not(:active)\nbackground-color",
+      "count": 3,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .model-picker:hover:not(:active)\nbackground",
+      "count": 3,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 8451,
+          "value": "0 0",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .model-picker:hover:not(:active)\nbox-shadow",
+      "count": 3,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 8451,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .model-picker:focus:not(:active)\nbackground",
+      "count": 3,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 8451,
+          "value": "0 0",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .model-picker:focus:not(:active)\nbox-shadow",
+      "count": 3,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 8451,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.thread-title\ndisplay",
+      "count": 2,
+      "entries": [
+        {
+          "line": 158,
+          "value": "block"
+        },
+        {
+          "line": 5431,
+          "value": "inline-flex",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.project-open\ncolor",
+      "count": 2,
+      "entries": [
+        {
+          "line": 527,
+          "value": "inherit"
+        },
+        {
+          "line": 541,
+          "value": "var(--text-faint)"
+        }
+      ]
+    },
+    {
+      "key": "\n.model-picker\ngap",
+      "count": 2,
+      "entries": [
+        {
+          "line": 676,
+          "value": "4px",
+          "important": true
+        },
+        {
+          "line": 3425,
+          "value": "8px",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.settings-integration-row\ngap",
+      "count": 2,
+      "entries": [
+        {
+          "line": 1513,
+          "value": "14px"
+        },
+        {
+          "line": 2176,
+          "value": "0",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.settings-integration-row\ndisplay",
+      "count": 2,
+      "entries": [
+        {
+          "line": 1513,
+          "value": "flex"
+        },
+        {
+          "line": 2176,
+          "value": "grid",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.settings-button-row\njustify-content",
+      "count": 2,
+      "entries": [
+        {
+          "line": 1513,
+          "value": "space-between"
+        },
+        {
+          "line": 1666,
+          "value": "flex-start",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.settings-inline-actions\njustify-content",
+      "count": 2,
+      "entries": [
+        {
+          "line": 1714,
+          "value": "space-between"
+        },
+        {
+          "line": 1727,
+          "value": "flex-end"
+        }
+      ]
+    },
+    {
+      "key": "\n.project-back-inline\ncolor",
+      "count": 2,
+      "entries": [
+        {
+          "line": 1910,
+          "value": "var(--text-muted)"
+        },
+        {
+          "line": 2522,
+          "value": "var(--text-muted)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.project-back-inline\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 1910,
+          "value": "0 0"
+        },
+        {
+          "line": 2522,
+          "value": "0 0",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml .top-new-chat-button\ncolor",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4001,
+          "value": "var(--text-main)",
+          "important": true
+        },
+        {
+          "line": 4053,
+          "value": "var(--text-muted)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml .top-new-chat-button:hover\ncolor",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4019,
+          "value": "var(--text-main)",
+          "important": true
+        },
+        {
+          "line": 4061,
+          "value": "var(--text-main)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .conversation-toggle\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4107,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11089,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .conversation-toggle\nbackground-image",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4107,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11089,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .conversation-toggle\nbackground-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4107,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11089,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .conversation-toggle\n-webkit-backdrop-filter",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4107,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11089,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .project-picker\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4107,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4906,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .model-picker\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4107,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 8445,
+          "value": "0 0",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .model-picker\nborder-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4107,
+          "value": "var(--border)",
+          "important": true
+        },
+        {
+          "line": 4845,
+          "value": "var(--border)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .model-picker\n-webkit-backdrop-filter",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4107,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 8445,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .conversation-toggle:active\ntransition",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4125,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4926,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .project-picker:active\ntransition",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4125,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4926,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .model-picker:active\ntransition",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4125,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4926,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .conversation-toggle\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4132,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11138,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .conversation-toggle\nbackground-image",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4132,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11138,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .conversation-toggle\nbackground-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4132,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11138,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .conversation-toggle\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4132,
+          "value": "0 2px 6px #00000040",
+          "important": true
+        },
+        {
+          "line": 11138,
+          "value": "inset 0 -1px #ffffff0d, 0 1px 3px #00000014",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .model-picker\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4132,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .model-picker\nbackground-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4132,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .model-picker\nborder-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4132,
+          "value": "#ffffff1a",
+          "important": true
+        },
+        {
+          "line": 4871,
+          "value": "#ffffff1a",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .model-picker\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4132,
+          "value": "0 2px 6px #00000040",
+          "important": true
+        },
+        {
+          "line": 4871,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .model-picker:active\nborder-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4143,
+          "value": "#ffffff2e",
+          "important": true
+        },
+        {
+          "line": 4887,
+          "value": "#ffffff2e",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .conversation-toggle:active\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4242,
+          "value": "#eaeae6",
+          "important": true
+        },
+        {
+          "line": 4926,
+          "value": "#eaeae6",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .project-picker:active\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4242,
+          "value": "#eaeae6",
+          "important": true
+        },
+        {
+          "line": 4926,
+          "value": "#eaeae6",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .conversation-toggle:active\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4253,
+          "value": "#383632",
+          "important": true
+        },
+        {
+          "line": 4991,
+          "value": "#383632",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .project-picker:active\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4253,
+          "value": "#383632",
+          "important": true
+        },
+        {
+          "line": 4991,
+          "value": "#383632",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .model-picker:active\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4253,
+          "value": "#383632",
+          "important": true
+        },
+        {
+          "line": 4991,
+          "value": "#383632",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):hover:not(:active)\nbackground-image",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):hover:not(:active)\noutline",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):focus:not(:active)\nbackground-image",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):focus:not(:active)\noutline",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .model-picker:hover:not(:active)\nbackground-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .model-picker:hover:not(:active)\noutline",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .model-picker:focus:not(:active)\nbackground-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .model-picker:focus:not(:active)\noutline",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4851,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4913,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button)\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11138,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button)\nbackground-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11138,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button)\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11138,
+          "value": "inset 0 -1px #ffffff0d, 0 1px 3px #00000014",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button):hover:not(:active)\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button):hover:not(:active)\nbackground-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button):hover:not(:active)\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button):focus:not(:active)\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button):focus:not(:active)\nbackground-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .top-new-chat-button:not(.mobile-project-context-button):focus:not(:active)\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .model-picker:hover:not(:active)\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .model-picker:hover:not(:active)\nbackground-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .model-picker:hover:not(:active)\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .model-picker:focus:not(:active)\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .model-picker:focus:not(:active)\nbackground-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"dark\"] .topbar .model-picker:focus:not(:active)\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4871,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 4979,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml:root[data-theme=\"work\"] .topbar .top-new-chat-button:not(.mobile-project-context-button)\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4891,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11118,
+          "value": "#fff",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button)\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4906,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11089,
+          "value": "0 1px 3px #00000014",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .conversation-toggle:hover:not(:active)\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4913,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .conversation-toggle:hover:not(:active)\nbackground-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4913,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .conversation-toggle:hover:not(:active)\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4913,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "0 1px 3px #00000014",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .conversation-toggle:focus:not(:active)\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4913,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .conversation-toggle:focus:not(:active)\nbackground-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4913,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .conversation-toggle:focus:not(:active)\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4913,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 11109,
+          "value": "0 1px 3px #00000014",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):active\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4926,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 8459,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .top-new-chat-button:not(.mobile-project-context-button):active\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4926,
+          "value": "#eaeae6",
+          "important": true
+        },
+        {
+          "line": 8459,
+          "value": "var(--bg-hover)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .model-picker:active\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4926,
+          "value": "none",
+          "important": true
+        },
+        {
+          "line": 8459,
+          "value": "none",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width<=840px) and (pointer: coarse)\nhtml .topbar .model-picker:active\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 4926,
+          "value": "#eaeae6",
+          "important": true
+        },
+        {
+          "line": 8459,
+          "value": "var(--bg-hover)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.moments-error\ncolor",
+      "count": 2,
+      "entries": [
+        {
+          "line": 5992,
+          "value": "var(--text-muted)",
+          "important": true
+        },
+        {
+          "line": 5999,
+          "value": "#b7442e",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.moment-compose-page-head button\nborder",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6015,
+          "value": "1px solid var(--border)",
+          "important": true
+        },
+        {
+          "line": 8858,
+          "value": "0",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.moment-compose-page-head button\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6015,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 8858,
+          "value": "0 0",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.moment-compose-page-head button\ncolor",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6015,
+          "value": "var(--text-muted)",
+          "important": true
+        },
+        {
+          "line": 8858,
+          "value": "var(--text-muted)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.moment-compose-page-head button\nborder-radius",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6015,
+          "value": "999px",
+          "important": true
+        },
+        {
+          "line": 8858,
+          "value": "8px",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.moment-compose-page-head button\nmin-height",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6015,
+          "value": "32px",
+          "important": true
+        },
+        {
+          "line": 8858,
+          "value": "30px",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.moment-compose-page-head button\npadding",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6015,
+          "value": "0 12px",
+          "important": true
+        },
+        {
+          "line": 8858,
+          "value": "0",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.moments-sidebar-compose\ncolor",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6357,
+          "value": "var(--text-muted)",
+          "important": true
+        },
+        {
+          "line": 6374,
+          "value": "var(--text-main)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.moments-sidebar-compose\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6357,
+          "value": "0 0",
+          "important": true
+        },
+        {
+          "line": 6374,
+          "value": "var(--bg-panel)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.moments-sidebar-compose\nborder",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6357,
+          "value": "0",
+          "important": true
+        },
+        {
+          "line": 6374,
+          "value": "1px solid var(--border)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.memory-page-actions button\nmin-height",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6613,
+          "value": "32px",
+          "important": true
+        },
+        {
+          "line": 6771,
+          "value": "34px",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.memory-page-actions button\nborder-radius",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6613,
+          "value": "8px",
+          "important": true
+        },
+        {
+          "line": 6771,
+          "value": "10px",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.memory-page-actions button\nalign-items",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6613,
+          "value": "center",
+          "important": true
+        },
+        {
+          "line": 9293,
+          "value": "center",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.memory-page-actions button\npadding",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6613,
+          "value": "0 11px",
+          "important": true
+        },
+        {
+          "line": 6771,
+          "value": "0",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.memory-page-actions button\ndisplay",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6613,
+          "value": "inline-flex",
+          "important": true
+        },
+        {
+          "line": 9293,
+          "value": "inline-flex",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.memory-create-panel button\ncolor",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6613,
+          "value": "var(--text-muted)",
+          "important": true
+        },
+        {
+          "line": 6626,
+          "value": "#fffaf4",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.memory-create-panel button\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6613,
+          "value": "var(--bg-panel)",
+          "important": true
+        },
+        {
+          "line": 6626,
+          "value": "var(--accent)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.memory-edit-box button\nmin-height",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6613,
+          "value": "32px",
+          "important": true
+        },
+        {
+          "line": 6981,
+          "value": "26px",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.memory-edit-box button\nborder-radius",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6613,
+          "value": "8px",
+          "important": true
+        },
+        {
+          "line": 6981,
+          "value": "7px",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.memory-edit-box button\npadding",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6613,
+          "value": "0 11px",
+          "important": true
+        },
+        {
+          "line": 6981,
+          "value": "0 9px",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.memory-edit-box > div\ngap",
+      "count": 2,
+      "entries": [
+        {
+          "line": 6652,
+          "value": "10px",
+          "important": true
+        },
+        {
+          "line": 6966,
+          "value": "6px",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:root[data-theme=\"work\"] .message-source-popover\ncolor",
+      "count": 2,
+      "entries": [
+        {
+          "line": 9803,
+          "value": "#1a1a1a",
+          "important": true
+        },
+        {
+          "line": 9897,
+          "value": "#1a1a1a",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:root[data-theme=\"work\"] .message-source-popover\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 9803,
+          "value": "#fff",
+          "important": true
+        },
+        {
+          "line": 9897,
+          "value": "#f8f9fa",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:root[data-theme=\"work\"] .message-source-popover\nborder-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 9803,
+          "value": "#e5e7eb",
+          "important": true
+        },
+        {
+          "line": 9897,
+          "value": "#d7dce1",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:root[data-theme=\"work\"] .memory-create-panel\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 9803,
+          "value": "0 18px 42px #0f172a1a",
+          "important": true
+        },
+        {
+          "line": 10840,
+          "value": "0 18px 42px #0f172a1a",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:root[data-theme=\"custom\"] .message-source-popover\ncolor",
+      "count": 2,
+      "entries": [
+        {
+          "line": 9836,
+          "value": "#26323a",
+          "important": true
+        },
+        {
+          "line": 9902,
+          "value": "#26323a",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:root[data-theme=\"custom\"] .message-source-popover\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 9836,
+          "value": "#f1f4f5",
+          "important": true
+        },
+        {
+          "line": 9902,
+          "value": "#e8eef2",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:root[data-theme=\"custom\"] .message-source-popover\nborder-color",
+      "count": 2,
+      "entries": [
+        {
+          "line": 9836,
+          "value": "#6c7e8842",
+          "important": true
+        },
+        {
+          "line": 9902,
+          "value": "#5b6f7c52",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:root[data-theme=\"custom\"] .memory-create-panel\nbox-shadow",
+      "count": 2,
+      "entries": [
+        {
+          "line": 9836,
+          "value": "0 18px 48px #202a3024",
+          "important": true
+        },
+        {
+          "line": 10843,
+          "value": "0 18px 48px #202a3024",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml .auth-screen .auth-connecting\nmin-height",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11339,
+          "value": "100%",
+          "important": true
+        },
+        {
+          "line": 11675,
+          "value": "auto",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "@media (width>=841px), (pointer: fine)\nhtml .topbar.topbar-chat .project-picker\nwhite-space",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11355,
+          "value": "nowrap",
+          "important": true
+        },
+        {
+          "line": 11383,
+          "value": "nowrap",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml .auth-screen .auth-connecting\ntext-align",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11371,
+          "value": "center",
+          "important": true
+        },
+        {
+          "line": 11675,
+          "value": "center",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml .auth-screen .auth-connecting\ncolor",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11371,
+          "value": "var(--text-faint)",
+          "important": true
+        },
+        {
+          "line": 11675,
+          "value": "var(--text-faint)",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml .auth-screen .auth-connecting\nmargin",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11371,
+          "value": "0",
+          "important": true
+        },
+        {
+          "line": 11675,
+          "value": "0",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml .auth-screen .auth-connecting\nfont-size",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11371,
+          "value": "12px",
+          "important": true
+        },
+        {
+          "line": 11675,
+          "value": "12px",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\n.chat-message-assistant .prose-sora :not(pre) > code\nborder",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11518,
+          "value": "0",
+          "important": true
+        },
+        {
+          "line": 11699,
+          "value": "1px solid #2826231f",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:not([data-theme]) .chat-message-assistant .prose-sora :not(pre) > code\nborder",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11518,
+          "value": "0",
+          "important": true
+        },
+        {
+          "line": 11699,
+          "value": "1px solid #2826231f",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml[data-theme=\"\"] .chat-message-assistant .prose-sora :not(pre) > code\nborder",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11518,
+          "value": "0",
+          "important": true
+        },
+        {
+          "line": 11699,
+          "value": "1px solid #2826231f",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:root[data-theme=\"dark\"] .chat-message-assistant .prose-sora :not(pre) > code\nborder",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11525,
+          "value": "0",
+          "important": true
+        },
+        {
+          "line": 11704,
+          "value": "1px solid #ffffff1f",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:root[data-theme=\"work\"] .chat-message-assistant .prose-sora :not(pre) > code\nborder",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11530,
+          "value": "0",
+          "important": true
+        },
+        {
+          "line": 11707,
+          "value": "1px solid #5eaaa838",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:root[data-theme=\"custom\"] .chat-message-assistant .prose-sora :not(pre) > code\nborder",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11535,
+          "value": "0",
+          "important": true
+        },
+        {
+          "line": 11710,
+          "value": "1px solid #7f9cad38",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:root[data-theme=\"custom\"] .settings-modal-v2 .settings-model-card:hover\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11971,
+          "value": "0 0",
+          "important": true
+        },
+        {
+          "line": 11979,
+          "value": "#7f9cad1a",
+          "important": true
+        }
+      ]
+    },
+    {
+      "key": "\nhtml:root[data-theme=\"custom\"] .settings-modal-v2 .settings-model-card:focus-visible\nbackground",
+      "count": 2,
+      "entries": [
+        {
+          "line": 11971,
+          "value": "0 0",
+          "important": true
+        },
+        {
+          "line": 11979,
+          "value": "#7f9cad1a",
+          "important": true
+        }
+      ]
+    }
+  ]
+}

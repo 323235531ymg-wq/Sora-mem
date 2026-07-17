@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily Sora PostgreSQL backup
+
+[Timer]
+OnCalendar=*-*-* 04:40:00 Asia/Shanghai
+Persistent=true
+Unit=sora-db-backup.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,6 @@
+[Unit]
+Description=Sora failure alert for %i
+
+[Service]
+Type=oneshot
+ExecStart=/root/sora/backend/venv/bin/python /root/sora/scripts/sora-backup-alert.py %i
