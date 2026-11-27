@@ -1,4 +1,4 @@
-# Sora-mem
+# Sora 3.0
 
 一个自建的、带**长期记忆**的 AI 伴侣。前后端全套开源，包括 Web 端、Android（Capacitor）壳、Chrome 侧边栏扩展。
 
